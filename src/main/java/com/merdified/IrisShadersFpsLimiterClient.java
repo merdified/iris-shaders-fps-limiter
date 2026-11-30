@@ -17,7 +17,7 @@ public class IrisShadersFpsLimiterClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.iris-shaders-fps-limiter.toggle",
-				InputConstants.Type.KEYSYM,
+				InputConstants.Type.KEYBOARD,
 				InputConstants.UNKNOWN.getValue(),
 				CATEGORY));
 
