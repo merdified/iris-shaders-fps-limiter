@@ -3,7 +3,7 @@
 	"package": "com.merdified.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"MixinFramerateLimiter",
+		"MixinMinecraft",
 		"MixinDebugEntryFps"
 	],
 	"injectors": {

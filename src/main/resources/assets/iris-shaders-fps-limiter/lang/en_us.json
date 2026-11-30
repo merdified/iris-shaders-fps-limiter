@@ -6,5 +6,9 @@
   "option.iris-shaders-fps-limiter.shader_fps_cap.tooltip": "FPS cap applied while Iris shaders are enabled.",
   "option.iris-shaders-fps-limiter.shader_fps_cap.value": "%s FPS",
   "option.iris-shaders-fps-limiter.page.general": "General",
-  "debug.iris-shaders-fps-limiter.cap_suffix": " [shader cap: %s FPS]"
+  "debug.iris-shaders-fps-limiter.cap_suffix": " [shader cap: %s FPS]",
+  "key.category.iris-shaders-fps-limiter.general": "Iris Shaders FPS Limiter",
+  "key.iris-shaders-fps-limiter.toggle": "Toggle Shader FPS Limiter",
+  "message.iris-shaders-fps-limiter.enabled": "Shader FPS limiter enabled (%s FPS)",
+  "message.iris-shaders-fps-limiter.disabled": "Shader FPS limiter disabled"
 }

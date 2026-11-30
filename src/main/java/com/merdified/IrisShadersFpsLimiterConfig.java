@@ -75,6 +75,11 @@ public final class IrisShadersFpsLimiterConfig {
 		this.enabled = enabled;
 	}
 
+	public boolean toggleEnabled() {
+		this.enabled = !this.enabled;
+		return this.enabled;
+	}
+
 	public static int clamp(int cap) {
 		if (cap < MIN_CAP) {
 			return MIN_CAP;

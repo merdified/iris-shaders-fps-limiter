@@ -6,5 +6,9 @@
   "option.iris-shaders-fps-limiter.shader_fps_cap.tooltip": "Iris shader'ları etkinken uygulanan FPS sınırı.",
   "option.iris-shaders-fps-limiter.shader_fps_cap.value": "%s FPS",
   "option.iris-shaders-fps-limiter.page.general": "Genel",
-  "debug.iris-shaders-fps-limiter.cap_suffix": " [shader sınırı: %s FPS]"
+  "debug.iris-shaders-fps-limiter.cap_suffix": " [shader sınırı: %s FPS]",
+  "key.category.iris-shaders-fps-limiter.general": "Iris Shaders FPS Limiter",
+  "key.iris-shaders-fps-limiter.toggle": "Shader FPS Sınırlayıcıyı Aç/Kapat",
+  "message.iris-shaders-fps-limiter.enabled": "Shader FPS sınırlayıcı etkin (%s FPS)",
+  "message.iris-shaders-fps-limiter.disabled": "Shader FPS sınırlayıcı devre dışı"
 }
