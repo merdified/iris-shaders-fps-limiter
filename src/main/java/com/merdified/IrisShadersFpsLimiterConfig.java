@@ -3,8 +3,6 @@ package com.merdified;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -18,7 +16,6 @@ public final class IrisShadersFpsLimiterConfig {
 	public static final int MIN_CAP = 10;
 	public static final int MAX_CAP = 250;
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(IrisShadersFpsLimiter.MOD_ID);
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private static IrisShadersFpsLimiterConfig instance;
@@ -39,7 +36,7 @@ public final class IrisShadersFpsLimiterConfig {
 			try (Reader reader = Files.newBufferedReader(path)) {
 				instance = GSON.fromJson(reader, IrisShadersFpsLimiterConfig.class);
 			} catch (Exception e) {
-				LOGGER.warn("Could not read iris-shaders-fps-limiter config, using defaults", e);
+				IrisShadersFpsLimiter.LOGGER.warn("Could not read iris-shaders-fps-limiter config, using defaults", e);
 			}
 		}
 		if (instance == null) {
@@ -49,11 +46,12 @@ public final class IrisShadersFpsLimiterConfig {
 	}
 
 	public void save() {
+		Path temp = null;
 		try {
 			Path target = path();
 			Files.createDirectories(target.getParent());
 			Path parent = target.getParent();
-			Path temp = Files.createTempFile(parent, "iris-shaders-fps-limiter", ".tmp");
+			temp = Files.createTempFile(parent, "iris-shaders-fps-limiter", ".tmp");
 			try (Writer writer = Files.newBufferedWriter(temp)) {
 				GSON.toJson(this, writer);
 			}
@@ -63,7 +61,14 @@ public final class IrisShadersFpsLimiterConfig {
 				Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
 			}
 		} catch (IOException e) {
-			LOGGER.warn("Could not save iris-shaders-fps-limiter config", e);
+			if (temp != null) {
+				try {
+					Files.deleteIfExists(temp);
+				} catch (IOException deleteFailed) {
+					e.addSuppressed(deleteFailed);
+				}
+			}
+			IrisShadersFpsLimiter.LOGGER.warn("Could not save iris-shaders-fps-limiter config", e);
 		}
 	}
 
