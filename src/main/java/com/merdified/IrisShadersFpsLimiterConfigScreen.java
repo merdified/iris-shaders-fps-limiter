@@ -20,7 +20,7 @@ public class IrisShadersFpsLimiterConfigScreen extends Screen {
 		int centerX = this.width / 2;
 		int centerY = this.height / 2;
 
-		this.addRenderableOnly(new StringWidget(centerX - 155, centerY - 62, 310, 12, this.title, this.font));
+		this.addRenderableWidget(new StringWidget(centerX - 155, centerY - 62, 310, 12, this.title, this.font));
 
 		AbstractSliderButton fpsCapSlider = this.addRenderableWidget(new AbstractSliderButton(
 				centerX - 155, centerY - 40, 150, 20,
